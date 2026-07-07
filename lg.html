@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG재단 사내코칭 가이드 & 디지털 일지</title>
+    <!-- Tailwind CSS for high fidelity responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for refined and modern visual symbols -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts for standard corporate readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lgRed: {
+                            50: '#fff0f3',
+                            100: '#ffe1e6',
+                            200: '#ffccd5',
+                            500: '#a50034', // LG Standard Identity Red
+                            600: '#8c002c',
+                            700: '#6e0022',
+                        },
+                        lgSlate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            700: '#475569',
+                            800: '#334155',
+                            900: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a50034;
+        }
+        /* Print Configuration */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                background: white !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Toast notifications for elegant user feedback -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header Navigation with LG Identity colors -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 no-print shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- LG Circular Identity Symbol -->
+                <div class="w-10 h-10 rounded-full bg-[#a50034] flex items-center justify-center text-white font-black text-lg shadow-md relative overflow-hidden shrink-0">
+                    <span class="absolute tracking-tighter" style="font-family: 'Inter', sans-serif; font-size: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%);">LG</span>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">LG재단 사내코칭 가이드</h1>
+                    <p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">In-house Coaching Digital System</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span id="save-status" class="hidden sm:inline-flex text-xs text-emerald-600 font-medium items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-100">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i> 자동 저장됨
+                </span>
+                
+                <button onclick="triggerCopyGoogleDocs()" class="bg-[#a50034] hover:bg-[#8c002c] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition-all">
+                    <i data-lucide="clipboard-copy" class="w-4 h-4"></i> 구글 Docs로 복사
+                </button>
+                
+                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg flex items-center gap-2 shadow-sm transition-all">
+                    <i data-lucide="printer" class="w-4 h-4"></i> 인쇄 / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full lg:w-64 shrink-0 no-print">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sticky top-24 shadow-sm">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest px-3 mb-3">전체 가이드 맵</p>
+                <nav class="space-y-1">
+                    <a href="#section-philosophy" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-lgRed-50 text-lgRed-500 transition-all">
+                        <i data-lucide="compass" class="w-4 h-4"></i> 1. 코칭의 개념과 철학
+                    </a>
+                    <a href="#section-agreement" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> 2. 코칭 합의서
+                    </a>
+                    <a href="#section-schedule" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> 3. 코칭 일정 수립
+                    </a>
+                    <a href="#section-stakeholder" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="users" class="w-4 h-4"></i> 4. 이해당사자 지도
+                    </a>
+                    <a href="#section-devplan" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i> 5. Development Plan
+                    </a>
+                    <a href="#section-logs" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> 6. 세션별 일지 (1~6차)
+                    </a>
+                </nav>
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <button onclick="openResetModal()" class="w-full py-2 px-3 border border-slate-200 hover:bg-red-50 hover:text-red-600 rounded-xl text-xs font-semibold text-slate-500 flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 작성 데이터 초기화
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 space-y-12 print-container">
+            
+            <!-- 1. Coaching Concept & Philosophy -->
+            <section id="section-philosophy" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 01</span>
+                        <h2 class="text-2xl font-bold text-slate-900">코칭의 정의와 철학</h2>
+                    </div>
+                </div>
+
+                <!-- Definition Box -->
+                <div class="p-6 bg-gradient-to-r from-lgRed-50 to-amber-50/20 rounded-2xl border-l-4 border-lgRed-500 mb-8">
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">코칭(Coaching)이란?</h3>
+                    <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                        코칭 대상자의 파트너 및 지원자가 되어 지속적인 협력관계를 통해 
+                        <strong class="text-[#a50034] font-bold">그의 잠재력을 극대화시켜 성장할 수 있도록 돕는 것</strong>입니다.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-lgRed-100/50">
+                        <div class="flex items-start gap-2.5">
+                            <span class="p-1 bg-[#a50034] text-white rounded-full mt-1"><i data-lucide="plus" class="w-3 h-3"></i></span>
+                            <span class="text-xs text-slate-600 leading-relaxed">상대가 가진 문제를 새롭게 보고, 느끼고, 생각하고, 알 수 있는 가능성을 개척</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="p-1 bg-[#a50034] text-white rounded-full mt-1"><i data-lucide="plus" class="w-3 h-3"></i></span>
+                            <span class="text-xs text-slate-600 leading-relaxed">현재 상태(Current)에서 원하는 상태(Desired)로 확실하게 인도하는 리더십 개발 기법</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Table -->
+                <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="history" class="w-4 h-4 text-[#a50034]"></i> 코치(Coach)의 역사적 변천
+                </h4>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl mb-8">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="p-4 font-bold text-slate-700 w-24">시기</th>
+                                <th class="p-4 font-bold text-slate-700 w-44">코치(Coach)의 정의</th>
+                                <th class="p-4 font-bold text-slate-700">주요 특징</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30">중세</td>
+                                <td class="p-4 font-bold text-[#a50034]">헝가리 KOCS 마차</td>
+                                <td class="p-4 text-slate-600 leading-relaxed">고객을 지금 있는 곳에서 원하는 목적지까지 그가 원하는 속도와 경로로 안전하게 이동시킴.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30">19세기 말</td>
+                                <td class="p-4 font-bold text-amber-600">스포츠 코치</td>
+                                <td class="p-4 text-slate-600 leading-relaxed">선수와 팀의 '경기력 향상' 및 자발적인 '경기력 최대 발휘'를 입체적·구조적으로 지원.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50">
+                                <td class="p-4 font-semibold text-slate-900 bg-slate-50/30">20세기 말 ~ 현재</td>
+                                <td class="p-4 font-bold text-emerald-600">비즈니스 / 라이프 코치</td>
+                                <td class="p-4 text-slate-600 leading-relaxed">성장하고자 하는 모든 사람들을 동등한 주체로 간주하며 커리어 발현 및 삶의 최적화를 전폭 지원.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Core Coaching Philosophy -->
+                <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-[#a50034]"></i> 코칭의 핵심 3대 철학
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-xl border border-slate-200/80 shadow-sm flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-lgRed-50 text-lgRed-500 font-black flex items-center justify-center text-sm shrink-0">01</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm sm:text-base">무한한 가능성</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1">모든 사람에게는 스스로의 한계를 넘어서는 무한한 잠재력이 내재되어 있습니다.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-xl border border-slate-200/80 shadow-sm flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 font-black flex items-center justify-center text-sm shrink-0">02</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm sm:text-base">해답의 내재성</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1">질문에 필요한 본질적인 답과 극복 방향은 오직 그 사람 내부에 이미 존재합니다.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-xl border border-slate-200/80 shadow-sm flex gap-3.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 font-black flex items-center justify-center text-sm shrink-0">03</div>
+                        <div>
+                            <h5 class="font-bold text-slate-900 text-sm sm:text-base">파트너의 필요성</h5>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1">자신의 내면을 객관적으로 거울질하고 깨달음을 유도해줄 조력자(파트너)가 필요합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2D Mapping Chart -->
+                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="git-branch" class="w-4 h-4 text-[#a50034]"></i> 코칭과 다른 전문영역의 비교
+                </h4>
+                <p class="text-xs text-slate-500 mb-4">영역 노드를 클릭해 전문 분야별 지형적 특징과 차이점을 한눈에 파악하세요.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Graph Plot -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-xl p-6 border border-slate-200 relative min-h-[320px] flex items-center justify-center overflow-hidden">
+                        <!-- Background Dashed Quadrant Axis -->
+                        <div class="absolute inset-y-6 left-1/2 -ml-[1px] border-l-2 border-dashed border-slate-300 flex flex-col justify-between items-center text-[10px] text-slate-400 py-1">
+                            <span class="font-semibold bg-slate-50 px-1 z-10">질문 (Question)</span>
+                            <span class="font-semibold bg-slate-50 px-1 z-10">답 제공 (Provide Answer)</span>
+                        </div>
+                        <div class="absolute inset-x-6 top-1/2 -mt-[1px] border-t-2 border-dashed border-slate-300 flex justify-between items-center text-[10px] text-slate-400 px-1">
+                            <span class="font-semibold bg-slate-50 py-0.5 z-10">구성원이 전문가</span>
+                            <span class="font-semibold bg-slate-50 py-0.5 z-10">당신이 전문가</span>
+                        </div>
+
+                        <!-- Quadrant Node Buttons -->
+                        <button onclick="highlightCompareDomain('coach')" id="comp-coach" class="absolute top-[18%] left-[12%] sm:left-[15%] w-28 h-12 bg-lgRed-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all duration-300 ring-4 ring-lgRed-100/50 hover:scale-105">
+                            코치 (Coach)
+                        </button>
+                        <button onclick="highlightCompareDomain('counselor')" id="comp-counselor" class="absolute top-[18%] left-[58%] sm:left-[62%] w-28 h-12 bg-sky-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all duration-300 hover:scale-105">
+                            상담가 (Counselor)
+                        </button>
+                        <button onclick="highlightCompareDomain('mentor')" id="comp-mentor" class="absolute top-[52%] left-[45%] sm:left-[50%] w-28 h-12 bg-lime-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all duration-300 hover:scale-105">
+                            멘토 (Mentor)
+                        </button>
+                        <button onclick="highlightCompareDomain('consultant')" id="comp-consultant" class="absolute top-[68%] left-[60%] sm:left-[65%] w-28 h-12 bg-amber-600 text-white rounded-full font-bold text-xs sm:text-sm shadow-md transition-all duration-300 hover:scale-105">
+                            컨설턴트
+                        </button>
+                    </div>
+
+                    <!-- Comparison description details -->
+                    <div class="lg:col-span-5 flex">
+                        <div id="compare-desc-card" class="bg-white p-5 rounded-xl border border-slate-200 shadow-inner flex flex-col justify-between w-full">
+                            <div>
+                                <h5 id="compare-title" class="text-base sm:text-lg font-bold text-lgRed-500 mb-2">코칭 (Coaching)</h5>
+                                <p id="compare-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    질문을 중심축으로 삼아, 구성원이 스스로 자신의 과제를 입체적으로 바라보고 해답을 스스로 도출하도록 든든한 파트너십을 맺는 수평적 개발 기법입니다.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] text-slate-400">
+                                <span>출처: Wiley (Stephen Fairley)</span>
+                                <span class="font-bold text-[#a50034]">LG재단 사내코칭 필수 역량</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Coaching Agreement -->
+            <section id="section-agreement" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 02</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Coaching Agreement (코칭 합의서)</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                    본 합의서는 성공적인 코칭 목표 도달을 위해 대상자와 코치의 주체적인 역할과 행동 수칙을 확약하는 공식 동의서입니다. <br class="hidden sm:inline">
+                    가이드를 신중히 읽고 각 항목에 대해 서로 동의한 후 서명을 작성해 주시기 바랍니다.
+                </p>
+
+                <!-- Two columns of roles -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Coachee Rules (9 items) -->
+                    <div class="p-5 bg-[#fff0f3]/40 rounded-2xl border border-[#ffe1e6]">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="p-1.5 bg-lgRed-50 text-[#a50034] rounded-lg"><i data-lucide="user-check" class="w-4 h-4"></i></span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">코칭 대상자(본인)의 9대 약속</h4>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-1" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>1. 코칭의 목적과 기대하는 결과를 언제나 성실히 명확히 한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-2" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>2. <strong>코칭에 성실하게 몰입한다.</strong> 코칭의 성공은 본인의 주체적 행동 몰입 수준에 정비례한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-3" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>3. 위험이나 약간의 불편함이 있더라도 성장을 위해 과감히 새로운 방식을 적용한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-4" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>4. 매 세션 시작 전에 논의할 명확한 토의 주제를 사전에 주도적으로 선정한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-5" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>5. 모든 코칭 대화는 완전한 신뢰 기반의 '비밀이 철저히 보장되는 안전 공간'임을 신뢰한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-6" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>6. 정기적 대화와 미팅 확보를 위해 적극적 스케줄 조율을 진행한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-7" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>7. 일정 변경이 불가피할 시 최소한 미팅 2일 전 예의를 갖춰 코치에게 공지한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-8" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>8. 부서 리더로부터 중요한 리더십 성과 피드백을 받았을 시 코치와 즉각 투명하게 공유한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coachee-9" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>9. 코치와의 정서적 관계나 개발 흐름이 효능감이 없다고 느낄 경우 즉시 솔직히 이야기한다.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Coach Rules (9 items) -->
+                    <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="p-1.5 bg-slate-100 text-slate-700 rounded-lg"><i data-lucide="award" class="w-4 h-4"></i></span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">전문 코치(Coach)의 9대 약속</h4>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-1" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>1. 대상자가 바라는 올바른 리더십 역할과 비전 모습을 달성하도록 밀착 보조한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-2" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>2. 장애 요인이나 극복이 시급한 도전 과제에 대해 면밀히 고찰하도록 정교한 파트너가 된다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-3" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>3. 새로운 도전을 적극 행동으로 시도할 시 신속히 격려하고 지지적 보호 환경을 보장한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-4" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>4. 적재적소에 올바른 직관 성찰, 제3자적 객관 견해, 우수 역량 개발 리소스를 아낌없이 조언한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-5" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>5. 직장 생활에서 무심코 지나치는 숨어 있는 장애물이나 미래 리스크를 마주하도록 이끈다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-6" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>6. 고정된 방식을 고수하지 않고 대상자의 속도 및 니즈에 기민하게 밀착 조정한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-7" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>7. 원만한 추진을 위해 코칭 효율성과 합치도에 관한 정기 설문 및 피드백을 직접 묻는다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-8" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>8. 코칭 도중 기록되거나 상담한 모든 개별 사안은 조직 내에 결코 발설하지 않으며 비밀을 유지한다.</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed cursor-pointer hover:text-slate-900">
+                                <input type="checkbox" id="chk-coach-9" class="rounded border-slate-300 text-lgRed-500 focus:ring-lgRed-500 mt-0.5" checked>
+                                <span>9. 대상자가 성실한 실행 노력을 전적으로 등한시하는 경우 코칭 합의 서약을 일시 중단할 수 있다.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Sign Area -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-900 text-sm mb-4 flex items-center gap-1.5">
+                        <i data-lucide="pen-tool" class="w-4 h-4 text-[#a50034]"></i> 디지털 합의 서명란
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">코칭 대상자 서명</label>
+                            <input type="text" id="sign-coachee" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" placeholder="이름을 입력하세요" oninput="saveAllData()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">담당 코치 서명</label>
+                            <input type="text" id="sign-coach" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" placeholder="코치명을 입력하세요" oninput="saveAllData()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">동의 및 서명 일자</label>
+                            <input type="date" id="sign-date" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" onchange="saveAllData()">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Coaching Schedule Planning -->
+            <section id="section-schedule" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                        <i data-lucide="calendar" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 03</span>
+                        <h2 class="text-2xl font-bold text-slate-900">코칭 일정 계획</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                    총 6회차 세션 일정을 명확하게 기입해 스케줄 중복이나 취소 리스크를 통제하고 목표 의식적인 일정 체계를 고수해 보세요.
+                </p>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="p-3 font-semibold text-slate-700 w-20 text-center">세션 구분</th>
+                                <th class="p-3 font-semibold text-slate-700 w-48">일정 및 시간</th>
+                                <th class="p-3 font-semibold text-slate-700 w-48">장소 (온/오프라인)</th>
+                                <th class="p-3 font-semibold text-slate-700">비고 / 사전 준비물</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- JS will load and save automatically -->
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">1차</td>
+                                <td class="p-2"><input type="text" id="sch-1-time" placeholder="예: 7/15 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-1-loc" placeholder="예: LG재단 회의실 A / Zoom" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-1-note" placeholder="예: MBTI 결과표 준비" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">2차</td>
+                                <td class="p-2"><input type="text" id="sch-2-time" placeholder="예: 7/29 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-2-loc" placeholder="예: 본관 세미나실 2층" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-2-note" placeholder="예: 이해관계자 리스트 정리" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">3차</td>
+                                <td class="p-2"><input type="text" id="sch-3-time" placeholder="예: 8/12 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-3-loc" placeholder="예: 화상 미팅" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-3-note" placeholder="예: 리더십 성향 리포트 지참" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">4차</td>
+                                <td class="p-2"><input type="text" id="sch-4-time" placeholder="예: 8/26 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-4-loc" placeholder="예: 소회의실 C" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-4-note" placeholder="예: 중간 실행 점검 피드백" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">5차</td>
+                                <td class="p-2"><input type="text" id="sch-5-time" placeholder="예: 9/09 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-5-loc" placeholder="예: 사내 카페 라운지" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-5-note" placeholder="예: 실행 행동 변화표 출력" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/40">
+                                <td class="p-3 text-center font-bold text-slate-800 bg-slate-50/20">6차</td>
+                                <td class="p-2"><input type="text" id="sch-6-time" placeholder="예: 9/23 14:00" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-6-loc" placeholder="예: 본관 대강의실 1" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                                <td class="p-2"><input type="text" id="sch-6-note" placeholder="예: 종합 소회 및 성찰록 작성" class="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. Stakeholder Map -->
+            <section id="section-stakeholder" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 04</span>
+                        <h2 class="text-2xl font-bold text-slate-900">이해당사자 지도 (Stakeholder Map)</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                    나의 성과 창출과 리더십 발현에 밀접한 영향력을 교류하는 주변인을 정밀 매핑하여, 그들이 본인에게 갈망하는 솔직한 기대 모습을 진단하고 개선 영역을 도출합니다.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Form Details -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Me -->
+                        <div class="p-4 bg-lgRed-50/50 rounded-xl border border-lgRed-200 flex gap-4 items-center">
+                            <span class="w-12 h-12 rounded-full bg-lgRed-500 text-white font-black flex items-center justify-center text-xs shrink-0 shadow-md">본인</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
+                                <input type="text" id="stake-me-rank" placeholder="직급 (예: 선임 연구원)" class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="updateStakeholderMap()">
+                                <input type="text" id="stake-me-goal" placeholder="나의 핵심 목표" class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="updateStakeholderMap()">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block px-1">주변 핵심 당사자 (3명 지정)</span>
+                            
+                            <!-- Stakeholder 1 -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2 hover:shadow-sm transition-all">
+                                <span class="text-[10px] font-bold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md uppercase">이해관계자 1</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input type="text" id="st-1-rank" placeholder="직급/관계 (예: 책임 / 파트장)" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-1-goal" placeholder="그의 핵심 목표" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-1-exp" placeholder="나에 대한 기대사항" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-sky-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                </div>
+                            </div>
+
+                            <!-- Stakeholder 2 -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2 hover:shadow-sm transition-all">
+                                <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase">이해관계자 2</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input type="text" id="st-2-rank" placeholder="직급/관계 (예: 팀장 / 부서장)" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-emerald-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-2-goal" placeholder="그의 핵심 목표" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-emerald-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-2-exp" placeholder="나에 대한 기대사항" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-emerald-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                </div>
+                            </div>
+
+                            <!-- Stakeholder 3 -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2 hover:shadow-sm transition-all">
+                                <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md uppercase">이해관계자 3</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input type="text" id="st-3-rank" placeholder="직급/관계 (예: 선임 / 파트너)" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-purple-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-3-goal" placeholder="그의 핵심 목표" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-purple-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                    <input type="text" id="st-3-exp" placeholder="나에 대한 기대사항" class="border border-slate-200 rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-purple-400 focus:outline-none" oninput="updateStakeholderMap()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Diagram Rendering -->
+                    <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-center items-center min-h-[380px] relative">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest absolute top-4">실시간 관계망 지도</span>
+                        
+                        <div class="relative w-full h-[280px] flex items-center justify-center">
+                            <!-- Orbit Dashed Circles -->
+                            <div class="absolute w-60 h-60 rounded-full border border-dashed border-slate-300"></div>
+                            <div class="absolute w-40 h-40 rounded-full border border-dashed border-slate-200"></div>
+
+                            <!-- Me Node -->
+                            <div class="z-10 w-24 h-24 rounded-full bg-lgRed-500 text-white flex flex-col items-center justify-center text-center p-2.5 shadow-xl ring-4 ring-lgRed-100/60 animate-pulse-slow">
+                                <span class="text-[9px] font-bold opacity-80 uppercase">본인</span>
+                                <span id="map-me-rank" class="font-bold text-xs truncate max-w-full">직급 미기입</span>
+                                <span id="map-me-goal" class="text-[8px] opacity-90 truncate max-w-[80px] mt-1">목표 없음</span>
+                            </div>
+
+                            <!-- Positioned Orbit Stakeholders -->
+                            <!-- Node 1 -->
+                            <div id="node-1" class="absolute top-4 left-4 z-10 bg-white border border-sky-300 rounded-xl p-2 shadow-md text-center w-28 transition-all hover:scale-105">
+                                <p class="text-[8px] font-bold text-sky-600 uppercase">관계자 1</p>
+                                <h6 id="map-n1-rank" class="font-bold text-slate-800 text-[10px] truncate">미입력</h6>
+                                <p id="map-n1-exp" class="text-[8px] text-slate-400 line-clamp-2 leading-tight mt-0.5">기대사항 없음</p>
+                            </div>
+
+                            <!-- Node 2 -->
+                            <div id="node-2" class="absolute bottom-4 right-4 z-10 bg-white border border-emerald-300 rounded-xl p-2 shadow-md text-center w-28 transition-all hover:scale-105">
+                                <p class="text-[8px] font-bold text-emerald-600 uppercase">관계자 2</p>
+                                <h6 id="map-n2-rank" class="font-bold text-slate-800 text-[10px] truncate">미입력</h6>
+                                <p id="map-n2-exp" class="text-[8px] text-slate-400 line-clamp-2 leading-tight mt-0.5">기대사항 없음</p>
+                            </div>
+
+                            <!-- Node 3 -->
+                            <div id="node-3" class="absolute top-1/2 -translate-y-1/2 right-4 z-10 bg-white border border-purple-300 rounded-xl p-2 shadow-md text-center w-28 transition-all hover:scale-105">
+                                <p class="text-[8px] font-bold text-purple-600 uppercase">관계자 3</p>
+                                <h6 id="map-n3-rank" class="font-bold text-slate-800 text-[10px] truncate">미입력</h6>
+                                <p id="map-n3-exp" class="text-[8px] text-slate-400 line-clamp-2 leading-tight mt-0.5">기대사항 없음</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Development Plan -->
+            <section id="section-devplan" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                        <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 05</span>
+                        <h2 class="text-2xl font-bold text-slate-900">Development Plan</h2>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                    바람직하게 성숙되기를 바라는 '원하는 리더 이미지'와 현실적인 필요 역량 및 구체적 이행 마일스톤을 확정해 집중 추진해 나가십시오.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Ideal Image -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2">원하는 모습 (To be image)</label>
+                        <textarea id="dev-to-be" rows="3" placeholder="예: 소통의 장벽을 먼저 허물고, 주도적인 임파워먼트를 통해 구성원 개개인의 창의와 혁신을 일깨우는 리더" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none focus:bg-white transition-all" oninput="saveAllData()"></textarea>
+                    </div>
+
+                    <!-- Goal 1 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="w-5 h-5 rounded-full bg-lgRed-500 text-white flex items-center justify-center font-bold text-xs">1</span>
+                            <h4 class="font-bold text-slate-900 text-sm">코칭 목표 1</h4>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">핵심 개발 목표</label>
+                            <input type="text" id="dev-goal-1" placeholder="예: 격주별 개별 경청 1on1 세션을 신설해 수평적인 신뢰감 및 관계 개선" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">실행 계획 A (마일스톤)</label>
+                                <input type="text" id="dev-action-1-a" placeholder="예: 매주 화요일 오후 핵심 구성원 개별 다과 차담 (인당 20분)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">실행 계획 B (평가 기준)</label>
+                                <input type="text" id="dev-action-1-b" placeholder="예: 의견 개입 비중을 줄이고 질문 비중을 60% 이상으로 유지" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goal 2 -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="w-5 h-5 rounded-full bg-slate-400 text-white flex items-center justify-center font-bold text-xs">2</span>
+                            <h4 class="font-bold text-slate-900 text-sm">코칭 목표 2</h4>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">핵심 개발 목표</label>
+                            <input type="text" id="dev-goal-2" placeholder="예: 부문 핵심 과제의 전폭적인 위임 및 모니터링 체제 확립" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">실행 계획 A (마일스톤)</label>
+                                <input type="text" id="dev-action-2-a" placeholder="예: 성과 측정 항목 정의 및 과업 이양 가이드 수립" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">실행 계획 B (평가 기준)</label>
+                                <input type="text" id="dev-action-2-b" placeholder="예: 보고 주기를 월 1회로 간소화하고, 주도적 솔루션에 적극 수긍" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none" oninput="saveAllData()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Session Logs & Self Mind-set Diagnostics -->
+            <section id="section-logs" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 bg-lgRed-50 text-lgRed-500 rounded-xl">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </span>
+                        <div>
+                            <span class="text-xs font-bold text-lgRed-500 uppercase">Chapter 06</span>
+                            <h2 class="text-2xl font-bold text-slate-900">일대일 코칭 세션일지</h2>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Menu -->
+                    <div class="flex rounded-lg bg-slate-100 p-1 border border-slate-200 no-print">
+                        <button onclick="switchSession(1)" id="tab-1" class="session-tab px-3 py-1.5 rounded-md text-xs font-bold bg-white text-lgRed-500 shadow-sm transition-all">1차</button>
+                        <button onclick="switchSession(2)" id="tab-2" class="session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">2차</button>
+                        <button onclick="switchSession(3)" id="tab-3" class="session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">3차</button>
+                        <button onclick="switchSession(4)" id="tab-4" class="session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">4차</button>
+                        <button onclick="switchSession(5)" id="tab-5" class="session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">5차</button>
+                        <button onclick="switchSession(6)" id="tab-6" class="session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">6차</button>
+                    </div>
+                </div>
+
+                <!-- Active Journal Container -->
+                <div class="border border-slate-200 rounded-xl p-5 bg-white relative">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                        <h3 id="session-title-indicator" class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-[#a50034] rounded"></span>
+                            1차 세션 코칭 일지
+                        </h3>
+                        <span id="session-badge" class="bg-lgRed-50 text-[#a50034] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Session 01</span>
+                    </div>
+
+                    <!-- Mindset checklist -->
+                    <div class="mb-8 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                                    <i data-lucide="check-square" class="w-4.5 h-4.5 text-[#a50034]"></i>
+                                    자가 Mind-Set 체크
+                                </h4>
+                                <p class="text-[11px] text-slate-500 mt-0.5">코칭 시작 전, 아래 문항에 스스로 응답함으로써 자신의 Mind-Set을 점검하십시오.</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-sm">
+                                <span class="text-xs text-slate-500 font-semibold">마음가짐 총합:</span>
+                                <span id="mindset-score-total" class="text-sm font-black text-lgRed-500">25</span>
+                                <span class="text-[10px] text-slate-400">/ 25점</span>
+                            </div>
+                        </div>
+
+                        <!-- 5 questions from Slide Content -->
+                        <div class="space-y-4 bg-white p-4 rounded-lg border border-slate-150">
+                            <!-- Q1 -->
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+                                <span class="text-xs text-slate-700 font-medium">1. 코칭받기 적절한 환경(시간 확보, 방해 요소 없는 장소)을 갖추었다.</span>
+                                <div class="flex flex-wrap gap-3 justify-end">
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-1" value="1" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 전혀 아니다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-1" value="2" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇지 않다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-1" value="3" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 보통이다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-1" value="4" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-1" value="5" checked onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 매우 그렇다</label>
+                                </div>
+                            </div>
+                            <!-- Q2 -->
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+                                <span class="text-xs text-slate-700 font-medium">2. 코치와 솔직하게 이야기를 나눌 준비가 되어있다.</span>
+                                <div class="flex flex-wrap gap-3 justify-end">
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-2" value="1" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 전혀 아니다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-2" value="2" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇지 않다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-2" value="3" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 보통이다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-2" value="4" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-2" value="5" checked onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 매우 그렇다</label>
+                                </div>
+                            </div>
+                            <!-- Q3 -->
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+                                <span class="text-xs text-slate-700 font-medium">3. 지난 세션에서 나누었던 실행계획을 실천하였다. (최초 세션은 자동 인정)</span>
+                                <div class="flex flex-wrap gap-3 justify-end">
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-3" value="1" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 전혀 아니다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-3" value="2" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇지 않다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-3" value="3" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 보통이다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-3" value="4" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-3" value="5" checked onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 매우 그렇다</label>
+                                </div>
+                            </div>
+                            <!-- Q4 -->
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+                                <span class="text-xs text-slate-700 font-medium">4. 오늘 코칭에서 이야기 나눌 주제를 생각하였다.</span>
+                                <div class="flex flex-wrap gap-3 justify-end">
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-4" value="1" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 전혀 아니다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-4" value="2" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇지 않다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-4" value="3" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 보통이다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-4" value="4" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-4" value="5" checked onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 매우 그렇다</label>
+                                </div>
+                            </div>
+                            <!-- Q5 -->
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+                                <span class="text-xs text-slate-700 font-medium">5. 문제해결을 위한 새로운 방법을 실행하고자 하는 의지가 있다.</span>
+                                <div class="flex flex-wrap gap-3 justify-end">
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-5" value="1" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 전혀 아니다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-5" value="2" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇지 않다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-5" value="3" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 보통이다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-5" value="4" onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 그렇다</label>
+                                    <label class="flex items-center gap-1 text-[10px] sm:text-xs text-slate-500 cursor-pointer hover:text-slate-900"><input type="radio" name="mq-5" value="5" checked onclick="calcMindsetScore()" class="text-lgRed-500 focus:ring-lgRed-500"> 매우 그렇다</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Journal Form Inputs -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                            <i data-lucide="edit-3" class="w-4.5 h-4.5 text-[#a50034]"></i>
+                            세션 일지 내용 입력
+                        </h4>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">1. 세션 내용 (금일 논의된 성과 고민 및 도전 사항)</label>
+                            <textarea id="sess-content-input" rows="4" placeholder="성장을 이행할 수 있도록 코칭 대화 나눈 주된 당면 과제를 작성하세요." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none focus:bg-white transition-all" oninput="saveCurrentSessionData()"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1.5">2. 배운 점 (새로운 자각이나 성찰을 일으킨 부분)</label>
+                                <textarea id="sess-learn-input" rows="3" placeholder="질문에 답해가며 본인 스스로가 얻게 된 뜻밖의 성찰이나 코치의 가이드 요점을 작성하세요." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none focus:bg-white transition-all" oninput="saveCurrentSessionData()"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1.5">3. 실행할 것 (현업 이행 약속 - Action Item)</label>
+                                <textarea id="sess-action-input" rows="3" placeholder="다음 회차 미팅까지 조직 내에서 과감하게 이행할 액션 과제를 상세히 적어주세요." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:ring-1 focus:ring-lgRed-500 focus:outline-none focus:bg-white transition-all" oninput="saveCurrentSessionData()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Custom Dialog Modal (No-Alert and No-Confirm Compliance) -->
+    <!-- Reset Warning Dialog -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 border border-slate-200 shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-900 text-base">데이터 전체 초기화</h3>
+                <p class="text-xs text-slate-500 leading-relaxed mt-1">
+                    동의 서명, 성과 계획 및 작성 완료된 6회차 세션 일지가 모두 제거됩니다. 정말 복구 불가능하게 진행하시겠습니까?
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="confirmResetAllData()" class="flex-1 bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-2.5 rounded-lg transition-all">예, 초기화합니다</button>
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold py-2.5 rounded-lg transition-all">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Success Toast-Style Overlay Modal -->
+    <div id="copy-success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-200 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-900 text-lg">구글 Docs 리치 서식 복사 완료!</h3>
+                <p class="text-xs text-slate-500 leading-relaxed mt-2">
+                    작성된 LG재단 사내코칭 일지가 고해상도 디자인 표 및 텍스트 데이터 서식으로 클립보드에 완벽 복사되었습니다.
+                </p>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-xl text-left space-y-2 border border-slate-150">
+                <p class="text-[11px] text-slate-600 flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-[#a50034]"></span> 새 구글 문서(Google Docs) 창을 여십시오.</p>
+                <p class="text-[11px] text-slate-600 flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-[#a50034]"></span> <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[9px] font-bold shadow-sm">Ctrl + V</kbd> (Mac은 <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[9px] font-bold shadow-sm">Cmd + V</kbd>)를 누르세요.</p>
+                <p class="text-[11px] text-slate-600 flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-[#a50034]"></span> 표와 정체성 폰트, 색상이 그대로 붙여넣기됩니다.</p>
+            </div>
+            <div class="flex gap-2.5">
+                <a href="https://docs.new" target="_blank" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> 새 구글 문서 열기
+                </a>
+                <button onclick="closeCopySuccessModal()" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-all">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Area -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 no-print shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#a50034] text-white flex items-center justify-center font-bold text-[10px]">LG</span>
+                <p>© 2026 LG Foundation. All rights reserved.</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="exportAllAsJSON()" class="hover:text-lgRed-500 font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> 작성 일지 백업 (.json)</button>
+                <button onclick="importJSON()" class="hover:text-lgRed-500 font-semibold flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i> 백업본 복원</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Active Session Trace
+        let activeSessionIndex = 1;
+
+        // Unified Schema containing state of all controls
+        let appState = {
+            signatures: { coachee: '', coach: '', date: '' },
+            schedules: {
+                sch_1_time: '', sch_1_loc: '', sch_1_note: '',
+                sch_2_time: '', sch_2_loc: '', sch_2_note: '',
+                sch_3_time: '', sch_3_loc: '', sch_3_note: '',
+                sch_4_time: '', sch_4_loc: '', sch_4_note: '',
+                sch_5_time: '', sch_5_loc: '', sch_5_note: '',
+                sch_6_time: '', sch_6_loc: '', sch_6_note: ''
+            },
+            stakeholders: {
+                me_rank: '', me_goal: '',
+                st_1_rank: '', st_1_goal: '', st_1_exp: '',
+                st_2_rank: '', st_2_goal: '', st_2_exp: '',
+                st_3_rank: '', st_3_goal: '', st_3_exp: ''
+            },
+            devplan: {
+                to_be: '',
+                goal_1: '', action_1_a: '', action_1_b: '',
+                goal_2: '', action_2_a: '', action_2_b: ''
+            },
+            sessions: {
+                1: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' },
+                2: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' },
+                3: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' },
+                4: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' },
+                5: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' },
+                6: { mindset: [5, 5, 5, 5, 5], content: '', learn: '', action: '' }
+            }
+        };
+
+        const domains = {
+            coach: {
+                title: "코칭 (Coaching)",
+                desc: "질문을 핵심축 삼아, 구성원 스스로가 문제를 다각도에서 바라보고 직접 주체적 해결 솔루션을 정립하도록 밀착 지원합니다. 구성원이 최고 문제 해결 전문가라고 전격 신뢰하며 수평적인 파트너십을 맺습니다."
+            },
+            counselor: {
+                title: "상담가 (Counselor)",
+                desc: "과거에 기인한 심리적 어려움이나 성격적 성향, 상처 부근에 깊숙이 밀착하여 심도 깊은 정서적 치유와 극복을 이루어 냅니다. 진단지 활용 및 전문가 주도 진단 기법을 가미합니다."
+            },
+            mentor: {
+                title: "멘토 (Mentor)",
+                desc: "현업 및 분야 경험이 풍부한 상급자가 지혜와 실전에 기초한 경험 솔루션을 아낌없이 조언하고 성장을 견인하는 정방향 육성 가이드라인입니다."
+            },
+            consultant: {
+                title: "컨설턴트 (Consultant)",
+                desc: "분야 최적의 비즈니스 구조를 구축하기 위해 실무 현안을 정밀 진단하고, 완벽히 고안된 프레임워크와 직접적이고 명확한 정답 구조를 제안합니다."
+            }
+        };
+
+        // Window Launch hook
+        window.onload = function() {
+            lucide.createIcons();
+            loadAllData();
+            updateStakeholderMap();
+            switchSession(1);
+            setupScrollSpy();
+        };
+
+        // Custom Toast UI Helper
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-xl border shadow-lg transform transition-all duration-300 translate-y-2 opacity-0 text-xs sm:text-sm max-w-sm pointer-events-auto bg-white`;
+            
+            let colorClasses = 'border-slate-200 text-slate-800';
+            let icon = 'info';
+            
+            if (type === 'success') {
+                colorClasses = 'border-emerald-200 text-emerald-800 bg-emerald-50/90';
+                icon = 'check-circle';
+            } else if (type === 'error') {
+                colorClasses = 'border-rose-200 text-rose-800 bg-rose-50/90';
+                icon = 'alert-triangle';
+            }
+
+            toast.className += ` ${colorClasses}`;
+            toast.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 shrink-0"></i> <div>${message}</div>`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Compare Grid Highlight
+        function highlightCompareDomain(key) {
+            const domain = domains[key];
+            const card = document.getElementById('compare-desc-card');
+            const titleEl = document.getElementById('compare-title');
+            const descEl = document.getElementById('compare-text');
+
+            ['coach', 'counselor', 'mentor', 'consultant'].forEach(k => {
+                const node = document.getElementById(`comp-${k}`);
+                if (node) {
+                    node.classList.remove('ring-4', 'ring-offset-2', 'ring-lgRed-500', 'ring-sky-500', 'ring-lime-500', 'ring-amber-500');
+                    node.style.opacity = '0.6';
+                }
+            });
+
+            const activeNode = document.getElementById(`comp-${key}`);
+            activeNode.style.opacity = '1';
+            let ringColor = 'ring-lgRed-500';
+            if (key === 'counselor') ringColor = 'ring-sky-500';
+            if (key === 'mentor') ringColor = 'ring-lime-500';
+            if (key === 'consultant') ringColor = 'ring-amber-500';
+            activeNode.classList.add('ring-4', 'ring-offset-2', ringColor);
+
+            card.style.opacity = '0';
+            setTimeout(() => {
+                titleEl.innerText = domain.title;
+                descEl.innerText = domain.desc;
+                if (key === 'coach') titleEl.className = "text-base sm:text-lg font-bold text-lgRed-500 mb-2";
+                if (key === 'counselor') titleEl.className = "text-base sm:text-lg font-bold text-sky-500 mb-2";
+                if (key === 'mentor') titleEl.className = "text-base sm:text-lg font-bold text-lime-600 mb-2";
+                if (key === 'consultant') titleEl.className = "text-base sm:text-lg font-bold text-amber-600 mb-2";
+                card.style.opacity = '1';
+            }, 150);
+        }
+
+        // Session Selection Switch
+        function switchSession(index) {
+            saveCurrentSessionData();
+            activeSessionIndex = index;
+
+            document.querySelectorAll('.session-tab').forEach((tab, i) => {
+                if (i + 1 === index) {
+                    tab.className = "session-tab px-3 py-1.5 rounded-md text-xs font-bold bg-white text-lgRed-500 shadow-sm transition-all";
+                } else {
+                    tab.className = "session-tab px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all";
+                }
+            });
+
+            document.getElementById('session-title-indicator').innerHTML = `<span class="w-1.5 h-5 bg-[#a50034] rounded"></span> ${index}차 세션 코칭 일지`;
+            document.getElementById('session-badge').innerText = `Session 0${index}`;
+
+            const currentSession = appState.sessions[index];
+
+            for (let q = 1; q <= 5; q++) {
+                const scoreValue = currentSession.mindset[q - 1] || 5;
+                const radios = document.getElementsByName(`mq-${q}`);
+                radios.forEach(radio => {
+                    if (parseInt(radio.value) === scoreValue) {
+                        radio.checked = true;
+                    }
+                });
+            }
+
+            document.getElementById('sess-content-input').value = currentSession.content || '';
+            document.getElementById('sess-learn-input').value = currentSession.learn || '';
+            document.getElementById('sess-action-input').value = currentSession.action || '';
+
+            calcMindsetScore();
+        }
+
+        function saveCurrentSessionData() {
+            const currentSession = appState.sessions[activeSessionIndex];
+            
+            for (let q = 1; q <= 5; q++) {
+                const radios = document.getElementsByName(`mq-${q}`);
+                let val = 5;
+                radios.forEach(r => {
+                    if (r.checked) val = parseInt(r.value);
+                });
+                currentSession.mindset[q - 1] = val;
+            }
+
+            currentSession.content = document.getElementById('sess-content-input').value;
+            currentSession.learn = document.getElementById('sess-learn-input').value;
+            currentSession.action = document.getElementById('sess-action-input').value;
+
+            saveAllData();
+        }
+
+        // Mindset cumulative score recalculation
+        function calcMindsetScore() {
+            let total = 0;
+            for (let q = 1; q <= 5; q++) {
+                const radios = document.getElementsByName(`mq-${q}`);
+                radios.forEach(r => {
+                    if (r.checked) total += parseInt(r.value);
+                });
+            }
+            document.getElementById('mindset-score-total').innerText = total;
+
+            const totalEl = document.getElementById('mindset-score-total');
+            if (total >= 20) {
+                totalEl.className = "text-sm font-black text-emerald-600";
+            } else if (total >= 12) {
+                totalEl.className = "text-sm font-black text-amber-500";
+            } else {
+                totalEl.className = "text-sm font-black text-red-500";
+            }
+        }
+
+        // real-time mapping state rendering
+        function updateStakeholderMap() {
+            const meRank = document.getElementById('stake-me-rank').value || '직급 미정';
+            const meGoal = document.getElementById('stake-me-goal').value || '목표 미지정';
+            
+            const st1Rank = document.getElementById('st-1-rank').value || '미입력';
+            const st1Exp = document.getElementById('st-1-exp').value || '기대사항 없음';
+
+            const st2Rank = document.getElementById('st-2-rank').value || '미입력';
+            const st2Exp = document.getElementById('st-2-exp').value || '기대사항 없음';
+
+            const st3Rank = document.getElementById('st-3-rank').value || '미입력';
+            const st3Exp = document.getElementById('st-3-exp').value || '기대사항 없음';
+
+            document.getElementById('map-me-rank').innerText = meRank;
+            document.getElementById('map-me-goal').innerText = meGoal;
+
+            document.getElementById('map-n1-rank').innerText = st1Rank;
+            document.getElementById('map-n1-exp').innerText = st1Exp;
+
+            document.getElementById('map-n2-rank').innerText = st2Rank;
+            document.getElementById('map-n2-exp').innerText = st2Exp;
+
+            document.getElementById('map-n3-rank').innerText = st3Rank;
+            document.getElementById('map-n3-exp').innerText = st3Exp;
+
+            highlightMapNode('st-1-rank', 'st-1-exp', 'node', 1, 'border-sky-300');
+            highlightMapNode('st-2-rank', 'st-2-exp', 'node', 2, 'border-emerald-300');
+            highlightMapNode('st-3-rank', 'st-3-exp', 'node', 3, 'border-purple-300');
+
+            saveAllData();
+        }
+
+        function highlightMapNode(rankId, expId, nodeIdPrefix, num, activeBorderClass) {
+            const rankVal = document.getElementById(rankId).value;
+            const expVal = document.getElementById(expId).value;
+            const node = document.getElementById(`${nodeIdPrefix}-${num}`);
+
+            if (rankVal || expVal) {
+                node.className = `absolute z-10 bg-white border-2 ${activeBorderClass} rounded-xl p-2 shadow-lg text-center w-28 transition-all scale-105`;
+            } else {
+                node.className = `absolute z-10 bg-white/70 border border-slate-200 rounded-xl p-2 shadow text-center w-28 transition-all scale-100 opacity-60`;
+            }
+        }
+
+        // Saving state to storage
+        function saveAllData() {
+            appState.signatures.coachee = document.getElementById('sign-coachee').value;
+            appState.signatures.coach = document.getElementById('sign-coach').value;
+            appState.signatures.date = document.getElementById('sign-date').value;
+
+            for (let s = 1; s <= 6; s++) {
+                appState.schedules[`sch_${s}_time`] = document.getElementById(`sch-${s}-time`).value;
+                appState.schedules[`sch_${s}_loc`] = document.getElementById(`sch-${s}-loc`).value;
+                appState.schedules[`sch_${s}_note`] = document.getElementById(`sch-${s}-note`).value;
+            }
+
+            appState.stakeholders.me_rank = document.getElementById('stake-me-rank').value;
+            appState.stakeholders.me_goal = document.getElementById('stake-me-goal').value;
+            appState.stakeholders.st_1_rank = document.getElementById('st-1-rank').value;
+            appState.stakeholders.st_1_goal = document.getElementById('st-1-goal').value;
+            appState.stakeholders.st_1_exp = document.getElementById('st-1-exp').value;
+            appState.stakeholders.st_2_rank = document.getElementById('st-2-rank').value;
+            appState.stakeholders.st_2_goal = document.getElementById('st-2-goal').value;
+            appState.stakeholders.st_2_exp = document.getElementById('st-2-exp').value;
+            appState.stakeholders.st_3_rank = document.getElementById('st-3-rank').value;
+            appState.stakeholders.st_3_goal = document.getElementById('st-3-goal').value;
+            appState.stakeholders.st_3_exp = document.getElementById('st-3-exp').value;
+
+            appState.devplan.to_be = document.getElementById('dev-to-be').value;
+            appState.devplan.goal_1 = document.getElementById('dev-goal-1').value;
+            appState.devplan.action_1_a = document.getElementById('dev-action-1-a').value;
+            appState.devplan.action_1_b = document.getElementById('dev-action-1-b').value;
+            appState.devplan.goal_2 = document.getElementById('dev-goal-2').value;
+            appState.devplan.action_2_a = document.getElementById('dev-action-2-a').value;
+            appState.devplan.action_2_b = document.getElementById('dev-action-2-b').value;
+
+            localStorage.setItem('lg_coaching_guide_data', JSON.stringify(appState));
+            
+            const saveInd = document.getElementById('save-status');
+            saveInd.classList.remove('hidden');
+        }
+
+        // Restoring state from storage
+        function loadAllData() {
+            const stored = localStorage.getItem('lg_coaching_guide_data');
+            if (!stored) return;
+
+            try {
+                appState = JSON.parse(stored);
+
+                document.getElementById('sign-coachee').value = appState.signatures.coachee || '';
+                document.getElementById('sign-coach').value = appState.signatures.coach || '';
+                document.getElementById('sign-date').value = appState.signatures.date || '';
+
+                for (let s = 1; s <= 6; s++) {
+                    document.getElementById(`sch-${s}-time`).value = appState.schedules[`sch_${s}_time`] || '';
+                    document.getElementById(`sch-${s}-loc`).value = appState.schedules[`sch_${s}_loc`] || '';
+                    document.getElementById(`sch-${s}-note`).value = appState.schedules[`sch_${s}_note`] || '';
+                }
+
+                document.getElementById('stake-me-rank').value = appState.stakeholders.me_rank || '';
+                document.getElementById('stake-me-goal').value = appState.stakeholders.me_goal || '';
+                document.getElementById('st-1-rank').value = appState.stakeholders.st_1_rank || '';
+                document.getElementById('st-1-goal').value = appState.stakeholders.st_1_goal || '';
+                document.getElementById('st-1-exp').value = appState.stakeholders.st_1_exp || '';
+                document.getElementById('st-2-rank').value = appState.stakeholders.st_2_rank || '';
+                document.getElementById('st-2-goal').value = appState.stakeholders.st_2_goal || '';
+                document.getElementById('st-2-exp').value = appState.stakeholders.st_2_exp || '';
+                document.getElementById('st-3-rank').value = appState.stakeholders.st_3_rank || '';
+                document.getElementById('st-3-goal').value = appState.stakeholders.st_3_goal || '';
+                document.getElementById('st-3-exp').value = appState.stakeholders.st_3_exp || '';
+
+                document.getElementById('dev-to-be').value = appState.devplan.to_be || '';
+                document.getElementById('dev-goal-1').value = appState.devplan.goal_1 || '';
+                document.getElementById('dev-action-1-a').value = appState.devplan.action_1_a || '';
+                document.getElementById('dev-action-1-b').value = appState.devplan.action_1_b || '';
+                document.getElementById('dev-goal-2').value = appState.devplan.goal_2 || '';
+                document.getElementById('dev-action-2-a').value = appState.devplan.action_2_a || '';
+                document.getElementById('dev-action-2-b').value = appState.devplan.action_2_b || '';
+
+                updateStakeholderMap();
+            } catch (err) {
+                console.error("데이터 복구 과정 실패", err);
+            }
+        }
+
+        // Reset Custom Modals
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetAllData() {
+            localStorage.removeItem('lg_coaching_guide_data');
+            closeResetModal();
+            location.reload();
+        }
+
+        // backup triggers
+        function exportAllAsJSON() {
+            saveCurrentSessionData();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", `LG재단_사내코칭일지_${new Date().toISOString().slice(0,10)}.json`);
+            dlAnchorElem.click();
+        }
+
+        function importJSON() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = e => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = readerEvent => {
+                    try {
+                        const content = JSON.parse(readerEvent.target.result);
+                        localStorage.setItem('lg_coaching_guide_data', JSON.stringify(content));
+                        location.reload();
+                    } catch (err) {
+                        showToast("올바른 백업 파일 양식이 아닙니다.", "error");
+                    }
+                }
+                reader.readAsText(file,'UTF-8');
+            }
+            input.click();
+        }
+
+        // ScrollSpy highlighting side navbar
+        function setupScrollSpy() {
+            const sections = document.querySelectorAll("section");
+            const navItems = document.querySelectorAll(".nav-item");
+
+            window.addEventListener("scroll", () => {
+                let currentSectionId = "";
+                sections.forEach(sec => {
+                    const secTop = sec.offsetTop;
+                    if (pageYOffset >= secTop - 120) {
+                        currentSectionId = sec.getAttribute("id");
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.className = "nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all";
+                    if (item.getAttribute("href") === `#${currentSectionId}`) {
+                        item.className = "nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-lgRed-50 text-lgRed-500 transition-all";
+                    }
+                });
+            });
+        }
+
+        // This parses all the current state data to produce a pristine, highly stylized HTML block.
+        // Copying this compiled HTML to the clipboard allows seamless pasting into Google Docs (which natively parses HTML and converts it into native tables, text colors, headings, and lists!).
+        function buildRichFormattedHTML() {
+            let sessionRows = '';
+            for (let i = 1; i <= 6; i++) {
+                const s = appState.sessions[i];
+                const totalScore = s.mindset.reduce((a, b) => a + b, 0);
+                sessionRows += `
+                <tr>
+                    <td style="font-weight: bold; text-align: center; border: 1px solid #cbd5e1; padding: 10px; background-color: #fafafa;">${i}차 세션</td>
+                    <td style="text-align: center; font-weight: bold; color: #a50034; border: 1px solid #cbd5e1; padding: 10px;">${totalScore}점 / 25점</td>
+                    <td style="border: 1px solid #cbd5e1; padding: 10px; white-space: pre-wrap;">${s.content || '미작성'}</td>
+                    <td style="border: 1px solid #cbd5e1; padding: 10px; white-space: pre-wrap;">${s.learn || '미작성'}</td>
+                    <td style="border: 1px solid #cbd5e1; padding: 10px; white-space: pre-wrap;">${s.action || '미작성'}</td>
+                </tr>`;
+            }
+
+            return `
+            <!DOCTYPE html>
+            <html lang="ko">
+            <head>
+                <meta charset="UTF-8">
+            </head>
+            <body style="font-family: 'Arial', 'Noto Sans KR', sans-serif; color: #1e293b; line-height: 1.6; margin: 40px;">
+                <div style="background-color: #fff0f3; border-left: 6px solid #a50034; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+                    <h1 style="color: #a50034; font-size: 26px; margin: 0 0 10px 0; font-weight: bold;">LG재단 사내코칭 종합 결과지</h1>
+                    <p style="margin: 3px 0; font-size: 13px; color: #475569;"><strong>작성 일자:</strong> ${appState.signatures.date || new Date().toISOString().slice(0,10)}</p>
+                    <p style="margin: 3px 0; font-size: 13px; color: #475569;"><strong>코칭 대상자:</strong> ${appState.signatures.coachee || '미입력'}</p>
+                    <p style="margin: 3px 0; font-size: 13px; color: #475569;"><strong>담당 코치명:</strong> ${appState.signatures.coach || '미입력'}</p>
+                </div>
+
+                <h2 style="color: #334155; border-bottom: 2px solid #a50034; padding-bottom: 6px; font-size: 18px; margin-top: 30px;">1. Coaching Agreement (코칭 성실 협약서)</h2>
+                <p style="font-size: 13px; color: #475569;">코칭 대상자와 전문 코치는 상호 성실과 성과 창출을 위해 아래 명시된 항목을 성실히 수행할 것을 약속하였습니다.</p>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 50%; background-color: #fff0f3; border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; color: #a50034;">대상자(본인) 준수 사항</th>
+                            <th style="width: 50%; background-color: #f1f5f9; border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; color: #334155;">담당 코치 준수 사항</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 12px; vertical-align: top;">
+                                <ol style="margin: 0; padding-left: 20px;">
+                                    <li style="margin-bottom: 6px;">코칭 목적과 기대 결과 명확성 도출</li>
+                                    <li style="margin-bottom: 6px;"><strong>자발적 성실 참여 몰입</strong></li>
+                                    <li style="margin-bottom: 6px;">발전을 향한 혁신적 변화 시도</li>
+                                    <li style="margin-bottom: 6px;">세션 주제 사전 지정</li>
+                                    <li style="margin-bottom: 6px;">코칭 공간 신뢰성 확보 (철저한 비밀 유지)</li>
+                                    <li style="margin-bottom: 6px;">정기적 스케줄 적극 선점</li>
+                                    <li style="margin-bottom: 6px;">최소 2일 전 스케줄 변동 예의 통지</li>
+                                    <li style="margin-bottom: 6px;">상사 성과 피드백 투명 조언</li>
+                                    <li style="margin-bottom: 6px;">효능감 부재 시 솔직 피드백</li>
+                                </ol>
+                            </td>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 12px; vertical-align: top;">
+                                <ol style="margin: 0; padding-left: 20px;">
+                                    <li style="margin-bottom: 6px;">원하는 모습 구축에 전폭 기여</li>
+                                    <li style="margin-bottom: 6px;">현실 장애 마주하기 및 생각 유도</li>
+                                    <li style="margin-bottom: 6px;">이행 성취 격려 및 든든한 강화 지지</li>
+                                    <li style="margin-bottom: 6px;">객관 견해, 최적 학습 리소스 제공</li>
+                                    <li style="margin-bottom: 6px;">중요 숨겨진 리스크 직면 유도</li>
+                                    <li style="margin-bottom: 6px;">진행 속도 유연 조정</li>
+                                    <li style="margin-bottom: 6px;">진행도에 대한 피드백 정기적 확인</li>
+                                    <li style="margin-bottom: 6px;">비밀 조항 철저 보장</li>
+                                    <li style="margin-bottom: 6px;">미이행 시 관계 중지 경고 조치</li>
+                                </ol>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 13px; font-weight: bold; text-align: right; margin-top: 10px; color: #475569;">
+                    합의 서명: 대상자 [ ${appState.signatures.coachee || '서명 없음'} ] | 코치 [ ${appState.signatures.coach || '서명 없음'} ]
+                </p>
+
+                <h2 style="color: #334155; border-bottom: 2px solid #a50034; padding-bottom: 6px; font-size: 18px; margin-top: 30px;">2. 코칭 회차별 진행 계획</h2>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background-color: #fafafa;">
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: center; font-size: 13px; font-weight: bold; width: 10%;">회차</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 30%;">일정 및 시간</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 30%;">장소</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold;">준비 사항 / 비고</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">1차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_1_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_1_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_1_note || '-'}</td></tr>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">2차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_2_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_2_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_2_note || '-'}</td></tr>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">3차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_3_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_3_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_3_note || '-'}</td></tr>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">4차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_4_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_4_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_4_note || '-'}</td></tr>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">5차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_5_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_5_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_5_note || '-'}</td></tr>
+                        <tr><td style="text-align: center; font-weight: bold; border: 1px solid #cbd5e1; padding: 10px;">6차</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_6_time || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_6_loc || '-'}</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.schedules.sch_6_note || '-'}</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: #334155; border-bottom: 2px solid #a50034; padding-bottom: 6px; font-size: 18px; margin-top: 30px;">3. 이해당사자 기대 분석 지도 (Stakeholder Map)</h2>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background-color: #fafafa;">
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 25%;">이해 당사자</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 30%;">주 과업 / 목표</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold;">본인에게 대면하여 요구하는 기대 모습</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background-color: #fff0f3; color: #a50034;">본인 (${appState.stakeholders.me_rank || '직급 미정'})</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background-color: #fff0f3;">${appState.stakeholders.me_goal || '목표 없음'}</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; background-color: #fff0f3; color: #475569;">자가 성찰 및 역량 고도화에 전폭 기여</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold;">이해관계자 1 (${appState.stakeholders.st_1_rank || '미입력'})</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.stakeholders.st_1_goal || '목표 없음'}</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; color: #475569;">${appState.stakeholders.st_1_exp || '기대사항 없음'}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold;">이해관계자 2 (${appState.stakeholders.st_2_rank || '미입력'})</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.stakeholders.st_2_goal || '목표 없음'}</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; color: #475569;">${appState.stakeholders.st_2_exp || '기대사항 없음'}</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold;">이해관계자 3 (${appState.stakeholders.st_3_rank || '미입력'})</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px;">${appState.stakeholders.st_3_goal || '목표 없음'}</td>
+                            <td style="border: 1px solid #cbd5e1; padding: 10px; color: #475569;">${appState.stakeholders.st_3_exp || '기대사항 없음'}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: #334155; border-bottom: 2px solid #a50034; padding-bottom: 6px; font-size: 18px; margin-top: 30px;">4. Development Plan</h2>
+                <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 15px; border-radius: 4px;">
+                    <p style="margin: 0 0 5px 0; font-size: 13px; font-weight: bold; color: #334155;">바라는 모습 (To be image):</p>
+                    <p style="margin: 0; font-size: 13px; color: #475569; white-space: pre-wrap;">${appState.devplan.to_be || '미기록'}</p>
+                </div>
+                
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background-color: #fafafa;">
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 40%;">코칭 목표</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 60%;">구체적인 주요 변화 포인트 및 실행 마일스톤</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 13px; font-weight: bold; vertical-align: top;">
+                                목표 1: ${appState.devplan.goal_1 || '미기재'}
+                            </td>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 12px;">
+                                1. 실행계획 A: ${appState.devplan.action_1_a || '-'}<br>
+                                2. 실행계획 B: ${appState.devplan.action_1_b || '-'}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 13px; font-weight: bold; vertical-align: top;">
+                                목표 2: ${appState.devplan.goal_2 || '미기재'}
+                            </td>
+                            <td style="border: 1px solid #cbd5e1; padding: 12px; font-size: 12px;">
+                                1. 실행계획 A: ${appState.devplan.action_2_a || '-'}<br>
+                                2. 실행계획 B: ${appState.devplan.action_2_b || '-'}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: #334155; border-bottom: 2px solid #a50034; padding-bottom: 6px; font-size: 18px; margin-top: 30px;">5. 일대일 코칭 세션 통합 일지 (1차~6차)</h2>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="background-color: #fafafa;">
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: center; font-size: 13px; font-weight: bold; width: 10%;">회차</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: center; font-size: 13px; font-weight: bold; width: 15%;">Mindset 점수</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 30%;">세션 주요 논의사항</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 25%;">성찰 및 깨달음</th>
+                            <th style="border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 13px; font-weight: bold; width: 20%;">향후 실행할 Action Item</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sessionRows}
+                    </tbody>
+                </table>
+                <p style="text-align: center; font-size: 11px; color: #a50034; font-weight: bold; margin-top: 40px;">LG Foundation In-House Coaching System</p>
+            </body>
+            </html>
+            `;
+        }
+
+        // Method 2 Trigger (Copy compiled Rich HTML directly to clipboard)
+        function triggerCopyGoogleDocs() {
+            saveCurrentSessionData(); // lock latest input memory
+            const htmlContent = buildRichFormattedHTML();
+
+            try {
+                // ClipboardItem API integration
+                const blob = new Blob([htmlContent], { type: 'text/html' });
+                const plainText = new Blob([document.body.innerText], { type: 'text/plain' });
+                const item = new ClipboardItem({
+                    'text/html': blob,
+                    'text/plain': plainText
+                });
+
+                navigator.clipboard.write([item]).then(() => {
+                    openCopySuccessModal();
+                }).catch(() => {
+                    fallbackDirectSelectionCopy(htmlContent);
+                });
+            } catch (e) {
+                fallbackDirectSelectionCopy(htmlContent);
+            }
+        }
+
+        // Fallback robust selection block copying for isolated/restricted environment scopes
+        function fallbackDirectSelectionCopy(html) {
+            const iframe = document.createElement('iframe');
+            iframe.style.position = 'fixed';
+            iframe.style.pointerEvents = 'none';
+            iframe.style.opacity = '0';
+            document.body.appendChild(iframe);
+            
+            const doc = iframe.contentWindow.document;
+            doc.open();
+            doc.write(html);
+            doc.close();
+            
+            iframe.contentWindow.focus();
+            doc.execCommand('selectAll');
+            const result = doc.execCommand('copy');
+            document.body.removeChild(iframe);
+            
+            if (result) {
+                openCopySuccessModal();
+            } else {
+                showToast("복사 처리에 실패했습니다. 인쇄 메뉴를 통해 PDF로 제출을 시도해 보세요.", "error");
+            }
+        }
+
+        function openCopySuccessModal() {
+            document.getElementById('copy-success-modal').classList.remove('hidden');
+        }
+
+        function closeCopySuccessModal() {
+            document.getElementById('copy-success-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
